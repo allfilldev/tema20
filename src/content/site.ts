@@ -2,12 +2,11 @@ import type { L } from '@/lib/i18n'
 
 /**
  * Identitas dan kontak situs. Ganti blok ini untuk rebrand.
- * TODO sebelum deploy: isi nomor tema (temaN) dan port (30NN), lihat README bagian Deploy.
  */
 export const site = {
   name: 'Nyala',
   legalName: 'Nyala',
-  url: 'https://temaN.allfilldev.com',
+  url: 'https://tema19.allfilldev.com',
   tagline: {
     id: 'Pabrik arang dan olahan kelapa',
     en: 'Coconut charcoal and coconut products manufacturer',
