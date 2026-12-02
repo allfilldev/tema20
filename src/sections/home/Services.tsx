@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { CheckIcon } from '@/components/icons'
 import { SectionHeading } from '@/components/SectionHeading'
 import { services, servicesSection } from '@/content/services'
+import { revealAttrs } from '@/lib/reveal'
 import { localePath, t, type Locale } from '@/lib/i18n'
 
 /** 02 Layanan: OEM, Ekspor, R&D. CTA membuka formulir dengan topik terisi. */
@@ -17,10 +18,11 @@ export function Services({ locale }: { locale: Locale }) {
           label={t(s.label, locale)}
           title={t(s.title, locale)}
           lead={s.lead && t(s.lead, locale)}
+          reveal
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((svc) => (
-            <article key={svc.id} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line">
+          {services.map((svc, i) => (
+            <article key={svc.id} {...revealAttrs(i)} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line">
               <div className="relative">
                 <Image
                   src={svc.image}

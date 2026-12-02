@@ -188,6 +188,39 @@
   animation: wa-ring 2.4s ease-out infinite;
 }
 
+/*
+ * Reveal saat scroll di Beranda. Elemen [data-reveal] hanya disembunyikan kalau
+ * JS aktif dan pengguna tidak memilih reduced motion; RevealObserver menambah
+ * data-shown saat elemen masuk viewport. Hanya opacity dan translate, jadi tanpa CLS.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--reveal-i, 0) * 80ms);
+  }
+  [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* Hero: elemen pendukung masuk berurutan saat halaman dibuka, CSS murni.
+ * Jangan pasang di H1 atau foto hero: elemen LCP yang mulai dari opacity 0 membuat Lighthouse NO_LCP. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--reveal-i, 0) * 90ms);
+  }
+}
+
 /* FAQ <details>: sembunyikan marker bawaan. */
 details > summary {
   list-style: none;

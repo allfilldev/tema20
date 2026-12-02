@@ -2,6 +2,7 @@ import { QuoteForm, type QuoteFormProps } from '@/components/QuoteForm'
 import { quoteSection } from '@/content/home'
 import { gradeNames, products } from '@/content/products'
 import { topicNames } from '@/content/services'
+import { revealAttrs } from '@/lib/reveal'
 import { t, type Locale } from '@/lib/i18n'
 
 /** Props formulir dari konten, sudah dilokalkan (supaya data produk lengkap tidak ikut ke bundle client). */
@@ -26,7 +27,7 @@ export function Quote({ locale }: { locale: Locale }) {
   return (
     <section id="penawaran" aria-labelledby="penawaran-title" className="section-y bg-ink text-surface">
       <div className="wrap flex flex-wrap items-start gap-x-20 gap-y-12">
-        <div className="flex-[1_1_420px]">
+        <div {...revealAttrs()} className="flex-[1_1_420px]">
           <p className="eyebrow mb-4 text-accent">
             {s.number} / {t(s.label, locale)}
           </p>
@@ -37,7 +38,7 @@ export function Quote({ locale }: { locale: Locale }) {
             <p className="mt-6 mb-0 max-w-[460px] text-[17px] leading-relaxed text-[var(--footer-muted)]">{t(s.lead, locale)}</p>
           )}
         </div>
-        <div className="min-w-0 flex-[1_1_480px]">
+        <div {...revealAttrs(1)} className="min-w-0 flex-[1_1_480px]">
           <QuoteForm {...quoteFormProps(locale)} />
         </div>
       </div>

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { PackagingCard } from '@/components/PackagingCard'
 import { SectionHeading } from '@/components/SectionHeading'
 import { customPackaging, packaging, packagingSection } from '@/content/packaging'
+import { revealAttrs } from '@/lib/reveal'
 import { localePath, t, type Locale } from '@/lib/i18n'
 
 /** Blok kemasan custom, dipakai di Beranda dan detail produk. */
@@ -39,13 +40,18 @@ export function Packaging({ locale }: { locale: Locale }) {
           label={t(s.label, locale)}
           title={t(s.title, locale)}
           lead={s.lead && t(s.lead, locale)}
+          reveal
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {packaging.map((p) => (
-            <PackagingCard key={p.id} item={p} locale={locale} />
+          {packaging.map((p, i) => (
+            <div key={p.id} {...revealAttrs(i)}>
+              <PackagingCard item={p} locale={locale} />
+            </div>
           ))}
         </div>
-        <CustomPackagingBlock locale={locale} />
+        <div {...revealAttrs()}>
+          <CustomPackagingBlock locale={locale} />
+        </div>
       </div>
     </section>
   )

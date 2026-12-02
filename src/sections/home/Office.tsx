@@ -2,6 +2,7 @@ import { Button } from '@/components/Button'
 import { MapEmbed } from '@/components/MapEmbed'
 import { officeSection } from '@/content/home'
 import { site } from '@/content/site'
+import { revealAttrs } from '@/lib/reveal'
 import { t, type Locale } from '@/lib/i18n'
 import { waLink } from '@/lib/whatsapp'
 
@@ -14,7 +15,7 @@ export function Office({ locale }: { locale: Locale }) {
   return (
     <section id="kontak" aria-labelledby="kontak-title" className="section-y bg-white">
       <div className="wrap flex flex-wrap items-stretch gap-x-[72px] gap-y-12">
-        <div className="flex-[1_1_380px]">
+        <div {...revealAttrs()} className="flex-[1_1_380px]">
           <p className="eyebrow mb-4 text-accent-text">
             {s.number} / {t(s.label, locale)}
           </p>
@@ -43,7 +44,9 @@ export function Office({ locale }: { locale: Locale }) {
             {t(s.openMaps, locale)}
           </Button>
         </div>
-        <MapEmbed src={c.mapsEmbed} title={t(s.mapTitle, locale)} className="min-h-[380px] flex-[1.4_1_480px]" />
+        <div {...revealAttrs(1)} className="flex min-h-[380px] flex-[1.4_1_480px]">
+          <MapEmbed src={c.mapsEmbed} title={t(s.mapTitle, locale)} className="flex-1" />
+        </div>
       </div>
     </section>
   )

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { GuideCard } from '@/components/GuideCard'
 import { guidesSection } from '@/content/home'
 import { guides } from '@/content/guides'
+import { revealAttrs } from '@/lib/reveal'
 import { localePath, t, type Locale } from '@/lib/i18n'
 
 /** 06 Panduan: 3 kartu artikel. */
@@ -10,7 +11,7 @@ export function Guides({ locale }: { locale: Locale }) {
   return (
     <section id="panduan" aria-labelledby="panduan-title" className="section-y bg-white">
       <div className="wrap">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div {...revealAttrs()} className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow mb-4 text-accent-text">
               {s.number} / {t(s.label, locale)}
@@ -27,8 +28,10 @@ export function Guides({ locale }: { locale: Locale }) {
           </Link>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {guides.map((g) => (
-            <GuideCard key={g.slug} guide={g} locale={locale} />
+          {guides.map((g, i) => (
+            <div key={g.slug} {...revealAttrs(i)}>
+              <GuideCard guide={g} locale={locale} />
+            </div>
           ))}
         </div>
       </div>

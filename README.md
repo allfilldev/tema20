@@ -7,7 +7,8 @@ Tema showcase All Fill Dev: company profile B2B untuk pabrik arang dan olahan ke
 | Lapisan | Pilihan |
 | --- | --- |
 | Framework | Next.js 15.5 (App Router), semua halaman SSG |
-| UI | React 19, Server Components; client hanya untuk Header, CategoryTabs, ProductGallery, VariantPicker, QuoteForm, QuoteLink, ShowcaseCTA |
+| UI | React 19, Server Components; client hanya untuk Header, CategoryTabs, ProductGallery, VariantPicker, QuoteForm, QuoteLink, ShowcaseCTA, RevealObserver |
+| Animasi | Tanpa library: reveal saat scroll di Beranda (`data-reveal` lewat `revealAttrs()` di `src/lib/reveal.ts` + `RevealObserver`), CSS di `globals.css` |
 | Bahasa | TypeScript 5.9 |
 | Styling | Tailwind CSS 4, token di blok `@theme` `src/app/globals.css` |
 | Font | Space Grotesk, Inter, JetBrains Mono, self-host di `src/fonts` |

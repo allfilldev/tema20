@@ -2,6 +2,7 @@ import { Button } from '@/components/Button'
 import { FaqList } from '@/components/FaqList'
 import { faq, faqSection } from '@/content/faq'
 import { ui } from '@/content/ui'
+import { revealAttrs } from '@/lib/reveal'
 import { t, type Locale } from '@/lib/i18n'
 import { askLink } from '@/lib/whatsapp'
 
@@ -11,7 +12,7 @@ export function Faq({ locale }: { locale: Locale }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y bg-surface">
       <div className="wrap flex flex-wrap gap-x-[72px] gap-y-12">
-        <div className="flex-[1_1_340px]">
+        <div {...revealAttrs()} className="flex-[1_1_340px]">
           <p className="eyebrow mb-4 text-accent-text">
             {s.number} / {t(s.label, locale)}
           </p>
@@ -23,7 +24,7 @@ export function Faq({ locale }: { locale: Locale }) {
             {t(ui.askWhatsApp, locale)}
           </Button>
         </div>
-        <div className="min-w-0 flex-[1.6_1_520px]">
+        <div {...revealAttrs(1)} className="min-w-0 flex-[1.6_1_520px]">
           <FaqList items={faq} locale={locale} name="faq" />
         </div>
       </div>

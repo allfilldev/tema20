@@ -354,7 +354,8 @@ Target angkanya ada di Tujuan; bagian ini mendaftar cara mencapainya.
 - Hanya foto hero yang `priority`. Foto lain lazy dengan `sizes` sesuai grid, misalnya `(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw` untuk kartu produk.
 - Iframe peta lazy dan baru dimuat saat mendekati viewport.
 - Font self-host dengan `display: swap` dan subset Latin. Hanya bobot yang dipakai.
-- JS client terbatas pada 6 island. Tidak ada library animasi atau carousel.
+- JS client terbatas pada island kecil. Tidak ada library animasi atau carousel.
+- Animasi Beranda: reveal saat scroll lewat `RevealObserver` (satu IntersectionObserver, atribut `data-reveal`, transisi CSS opacity dan translate) dan animasi masuk hero CSS murni. H1 hero (elemen LCP) dan foto hero tidak dianimasikan, karena elemen LCP yang mulai dari opacity 0 membuat Lighthouse gagal mengukur LCP.
 
 **Aksesibilitas**
 
@@ -364,7 +365,7 @@ Target angkanya ada di Tujuan; bagian ini mendaftar cara mencapainya.
 - Formulir: setiap input punya `<label>`, pesan error terhubung lewat `aria-describedby`, fokus pindah ke field pertama yang error.
 - Drawer mobile mengunci scroll, menutup dengan Esc, dan mengembalikan fokus ke tombol menu.
 - Tabel spek memakai `<th scope>` dan bisa digeser horizontal di layar sempit tanpa memotong isi.
-- Hormati `prefers-reduced-motion` untuk transisi header dan animasi `wa-ring`.
+- Hormati `prefers-reduced-motion` untuk transisi header, animasi `wa-ring`, reveal saat scroll, dan animasi masuk hero. Tanpa JS, konten reveal tetap tampil (`@media (scripting: enabled)`).
 
 ## Deploy dan milestone
 

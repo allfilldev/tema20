@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { revealAttrs } from '@/lib/reveal'
 
 interface SectionHeadingProps {
   /** Nomor section, misalnya "01". Kosong berarti hanya label. */
@@ -10,6 +11,8 @@ interface SectionHeadingProps {
   tone?: 'light' | 'dark'
   as?: 'h1' | 'h2'
   className?: string
+  /** Muncul halus saat di-scroll (dipakai di Beranda). */
+  reveal?: boolean
 }
 
 /** Heading section: "01 / Katalog", judul, dan lead di kanan. */
@@ -22,10 +25,11 @@ export function SectionHeading({
   tone = 'light',
   as: Tag = 'h2',
   className = '',
+  reveal = false,
 }: SectionHeadingProps) {
   const dark = tone === 'dark'
   return (
-    <div className={`flex flex-wrap items-end justify-between gap-x-16 gap-y-6 ${className}`}>
+    <div {...(reveal ? revealAttrs() : {})} className={`flex flex-wrap items-end justify-between gap-x-16 gap-y-6 ${className}`}>
       <div className="min-w-0 flex-[1_1_520px]">
         <p className={`eyebrow mb-4 ${dark ? 'text-accent-hover' : 'text-accent-text'}`}>
           {number ? `${number} / ${label}` : label}

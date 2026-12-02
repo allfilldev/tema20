@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/JsonLd'
+import { RevealObserver } from '@/components/RevealObserver'
 import { faq } from '@/content/faq'
 import { site } from '@/content/site'
 import { isLocale, t } from '@/lib/i18n'
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Faq locale={locale} />
       <Office locale={locale} />
       <Quote locale={locale} />
+      <RevealObserver />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

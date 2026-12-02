@@ -3,6 +3,7 @@ import { CheckIcon, DownloadIcon } from '@/components/icons'
 import { SpecTable } from '@/components/SpecTable'
 import { qualitySection, referenceTable } from '@/content/quality'
 import { formatSpec } from '@/lib/format'
+import { revealAttrs } from '@/lib/reveal'
 import { t, type Locale } from '@/lib/i18n'
 
 /** 04 Mutu: 4 poin cek mutu dan tabel lembar spek acuan. */
@@ -12,7 +13,7 @@ export function Quality({ locale }: { locale: Locale }) {
   return (
     <section id="mutu" aria-labelledby="mutu-title" className="section-y bg-white">
       <div className="wrap flex flex-wrap items-start gap-x-[72px] gap-y-14">
-        <div className="min-w-0 flex-[1_1_420px]">
+        <div {...revealAttrs()} className="min-w-0 flex-[1_1_420px]">
           <p className="eyebrow mb-4 text-accent-text">
             {s.number} / {t(s.label, locale)}
           </p>
@@ -38,8 +39,8 @@ export function Quality({ locale }: { locale: Locale }) {
           />
         </div>
 
+        <div {...revealAttrs(1)} className="min-w-0 flex-[1_1_560px]">
         <SpecTable
-          className="flex-[1_1_560px]"
           title={t(tb.title, locale)}
           badge={t(tb.product, locale)}
           caption={`${t(tb.title, locale)}: ${t(tb.product, locale)}`}
@@ -64,6 +65,7 @@ export function Quality({ locale }: { locale: Locale }) {
             </>
           }
         />
+        </div>
       </div>
     </section>
   )
