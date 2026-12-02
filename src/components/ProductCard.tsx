@@ -21,9 +21,11 @@ export function ProductCard({ product, locale, headingLevel: H = 'h3', priority 
   return (
     <Link
       href={localePath(locale, `/produk/${product.slug}`)}
-      className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white text-ink no-underline transition-shadow hover:shadow-lg hover:shadow-black/5"
+      className="pcard group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white text-ink no-underline"
     >
-      <div className="flex h-[230px] items-center justify-center bg-media">
+      {/* Garis aksen yang memanjang saat hover. */}
+      <span aria-hidden="true" className="pcard-bar absolute inset-x-0 top-0 z-10 h-[3px] bg-accent" />
+      <div className="flex h-[230px] items-center justify-center overflow-hidden bg-media">
         <Image
           src={product.images.main}
           alt={t(product.alt, locale)}
@@ -32,7 +34,7 @@ export function ProductCard({ product, locale, headingLevel: H = 'h3', priority 
           sizes="230px"
           priority={priority}
           fetchPriority={priority ? 'high' : 'auto'}
-          className="h-[230px] w-[230px] object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="pcard-img h-[230px] w-[230px] object-cover"
         />
       </div>
       <div className="flex flex-1 flex-col px-[22px] pt-5 pb-[22px]">
@@ -49,7 +51,7 @@ export function ProductCard({ product, locale, headingLevel: H = 'h3', priority 
           ))}
         </dl>
         <p className="mt-auto pt-4 text-sm font-semibold group-hover:text-accent-text">
-          {t(ui.viewSpecs, locale)} <span aria-hidden="true">→</span>
+          {t(ui.viewSpecs, locale)} <span aria-hidden="true" className="pcard-arrow inline-block">→</span>
         </p>
       </div>
     </Link>

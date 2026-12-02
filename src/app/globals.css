@@ -221,6 +221,41 @@
   }
 }
 
+/* Kartu produk: naik, foto zoom dan miring sedikit, garis aksen memanjang, panah bergeser. Hanya di perangkat dengan hover. */
+.pcard {
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 350ms ease,
+    border-color 300ms ease;
+}
+.pcard-img {
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pcard-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pcard-arrow {
+  transition: transform 250ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pcard:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-accent);
+    box-shadow: 0 22px 40px -24px rgb(15 23 42 / 0.35);
+  }
+  .pcard:hover .pcard-img {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  .pcard:hover .pcard-bar {
+    transform: scaleX(1);
+  }
+  .pcard:hover .pcard-arrow {
+    transform: translateX(4px);
+  }
+}
+
 /* FAQ <details>: sembunyikan marker bawaan. */
 details > summary {
   list-style: none;
