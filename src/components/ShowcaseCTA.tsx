@@ -1,70 +1,28 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import { t, type Locale } from '@/lib/i18n'
 import { site } from '@/content/site'
 import { ui } from '@/content/ui'
 
-const STORAGE_KEY = 'nyala-showcase-hidden'
-
-/** CTA mengambang All Fill Dev: pengunjung tema bisa langsung chat untuk pesan website serupa. */
+/** CTA order All Fill Dev untuk tema showcase. Tampilan sama dengan tombol di tema18, tapi selalu tampil sejak halaman dibuka. */
 export function ShowcaseCTA({ locale }: { locale: Locale }) {
-  const [hidden, setHidden] = useState(false)
-
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') setHidden(true)
-    } catch {
-      // Storage diblokir: tetap tampil.
-    }
-  }, [])
-
-  if (hidden) return null
-
-  const s = ui.showcase
-  const href = `https://wa.me/${site.studio.whatsapp}?text=${encodeURIComponent(t(s.message, locale))}`
-
-  const hide = () => {
-    setHidden(true)
-    try {
-      sessionStorage.setItem(STORAGE_KEY, '1')
-    } catch {
-      // Abaikan.
-    }
-  }
-
   return (
-    <aside className="fixed right-4 bottom-4 z-40 flex items-center gap-1 sm:right-6 sm:bottom-6" aria-label={t(s.label, locale)}>
+    <div className="fixed bottom-5 left-1/2 z-30 -translate-x-1/2 sm:bottom-6">
       <a
-        href={href}
+        href={`https://wa.me/${site.studio.whatsapp}?text=${encodeURIComponent(t(ui.showcase.message, locale))}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${t(s.label, locale)} ${t(s.sub, locale)}`}
-        className="flex items-center gap-3 rounded-full bg-ink p-2 text-white sm:pr-5 no-underline shadow-lg shadow-black/25 ring-1 ring-white/10 transition-transform hover:-translate-y-0.5"
+        className="relative flex items-center gap-2.5 rounded-full bg-[#25d366] py-4 pr-6 pl-5 text-lg font-extrabold whitespace-nowrap text-[#052404] no-underline transition-transform hover:scale-105 sm:py-3.5"
       >
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
-          <span aria-hidden="true" className="wa-ring absolute inset-0 rounded-full bg-accent" />
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-accent text-ink">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
-            </svg>
-          </span>
-        </span>
-        <span aria-hidden="true" className="hidden flex-col leading-tight sm:flex">
-          <span className="text-sm font-semibold">{t(s.label, locale)}</span>
-          <span className="font-mono text-[11px] text-white/70">{t(s.sub, locale)}</span>
-        </span>
-      </a>
-      <button
-        type="button"
-        onClick={hide}
-        aria-label={t(s.dismiss, locale)}
-        className="hidden h-11 w-11 items-center justify-center rounded-full bg-white/90 sm:flex text-body shadow-md ring-1 ring-line hover:text-ink"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
+        <span aria-hidden="true" className="wa-ring pointer-events-none absolute inset-0 rounded-full border-4 border-[#25d366]" />
+        <svg viewBox="0 0 24 24" className="size-7 shrink-0" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+          <path
+            fillRule="evenodd"
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Z"
+            clipRule="evenodd"
+          />
         </svg>
-      </button>
-    </aside>
+        {t(ui.showcase.label, locale)}
+      </a>
+    </div>
   )
 }

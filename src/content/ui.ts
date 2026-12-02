@@ -143,12 +143,10 @@ export const ui = {
     product: { id: 'Halo Nyala, saya ingin bertanya tentang {product}.', en: 'Hello Nyala, I have a question about {product}.' },
   },
   showcase: {
-    label: { id: 'Mau website seperti ini?', en: 'Want a website like this?' },
-    sub: { id: 'Chat All Fill Dev', en: 'Chat with All Fill Dev' },
-    dismiss: { id: 'Sembunyikan', en: 'Hide' },
+    label: { id: 'Chat WhatsApp Sekarang', en: 'Chat on WhatsApp Now' },
     message: {
-      id: 'Halo All Fill Dev, saya melihat tema Nyala dan ingin dibuatkan website serupa.',
-      en: 'Hi All Fill Dev, I saw the Nyala theme and would like a similar website.',
+      id: 'Halo All Fill Dev, saya sudah melihat katalog tema dan ingin konsultasi memilih tema yang cocok untuk usaha saya.',
+      en: 'Hi All Fill Dev, I have seen the theme catalog and would like a consultation to choose the right theme for my business.',
     },
   },
 } satisfies Record<string, unknown>
